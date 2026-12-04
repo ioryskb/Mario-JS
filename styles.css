@@ -162,6 +162,7 @@ body {
     border-radius: 10px;
     text-align: center;
     z-index: 20;
+    display: none;
 }
 
 #restart-button {
