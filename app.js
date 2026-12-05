@@ -17,8 +17,8 @@ let gameState = {
 let player = {
     element: document.getElementById('mario'),
     x: 50,
-    y: 300,
-    widht: 20,
+    y: 340,
+    width: 20,
     height: 20,
     velocityX: 0,
     velocityY: 0,
@@ -42,11 +42,11 @@ const levels = [
     {
         platforms: [
 
-            { x: 0, y: 360, widht:400, height: 40, type: 'ground' },
-            { x: 500, y: 360, widht:300, height: 40, type: 'ground' },
-            { x: 200, y: 280, widht:60, height: 20, type: 'floating' },
-            { x: 300, y: 240, widht:60, height: 20, type: 'floating' },
-            { x: 600, y: 280, widht:80, height: 20, type: 'floating' }
+            { x: 0, y: 360, width:400, height: 40, type: 'ground' },
+            { x: 500, y: 360, width:300, height: 40, type: 'ground' },
+            { x: 200, y: 280, width:60, height: 20, type: 'floating' },
+            { x: 300, y: 240,width:60, height: 20, type: 'floating' },
+            { x: 600, y: 280, width:80, height: 20, type: 'floating' }
 
         ],
 
@@ -69,7 +69,7 @@ const levels = [
         ],
         pipes: [
 
-            { x: 750, y: 220 }
+            { x: 750, y: 320 }
 
         ]
 
@@ -113,7 +113,7 @@ const levels = [
         ],
         pipes: [
 
-            { x: 750, y: 300 }
+            { x: 750, y: 320 }
 
         ]
     }
@@ -141,7 +141,7 @@ const gameArea = document.getElementById('game-area')
 
 // Reset player
 player.x = 50
-player.y = 300
+player.y = 340
 player.velocityX = 0
 player.velocityY = 0
 player.big = false
@@ -164,6 +164,88 @@ level.platforms.forEach((platformData, index) => {
         id: 'platform-' + index
     })
 })
+
+    // Create enemies
+    level.enemies.forEach((enemyData, index) => {
+        const enemy = createElement('div', `enemy ${enemyData.type}`, {
+            left: enemyData.x + 'px',
+            top: enemyData.y + 'px',
+        })
+        gameArea.appendChild(enemy)
+        gameObjects.enemies.push({
+            element: enemy,
+            x: enemyData.x,
+            y: enemyData.y,
+            width: 20,
+            height: 20,
+            direction: -1,
+            speed: ENEMY_SPEED,
+            id: 'enemy-' + index,
+            alive: true
+        })
+    })
+
+    // Create coins
+    level.coins.forEach((coinData, index) => {
+        const coin = createElement('div', 'coin', {
+            left: coinData.x + 'px',
+            top: coinData.y + 'px'
+        })
+        gameArea.appendChild(coin)
+        gameObjects.coins.push({
+            element: coin,
+            x: coin,
+            y: coinData.y,
+            width: 20,
+            height: 20,
+            collected: false,
+            id: 'coin-' + index
+        })
+    })
+
+    // Create surprise blocks
+    level.surpriseBlocks.forEach((blockData, index) => {
+        const block = createElement('div', 'surprise-block', {
+            left: blockData.x + 'px',
+            top: blockData.y + 'px',
+        })
+        gameArea.appendChild(block)
+        gameObjects.surpriseBlocks.push({
+            element: block,
+            x: blockData.x,
+            y: blockData.y,
+            width: 20,
+            height: 20,
+            type: blockData.type,
+            hit: false,
+            id: 'block-' + index
+        })
+    })
+
+    // Create pipes
+    level.pipes.forEach((pipeData, index) => {
+        const pipe = createElement('div', 'pipe', {
+            left: pipeData.x + 'px',
+            top: pipeData.y + 'px'
+        })
+
+        const pipeTopLeft = createElement('div', 'pipe-top')
+        const pipeTopRight = createElement('div', 'pipe-top-right')
+        const pipeBottomLeft = createElement('div', 'pipe-bottom')
+        const pipeBottomRight = createElement('div', 'pipe-bottom-right')
+        
+        pipe.append(pipeTopLeft, pipeTopRight, pipeBottomLeft, pipeBottomRight)
+
+        gameArea.appendChild(pipe)
+        gameObjects.pipes.push({
+            element: pipe,
+            x: pipeData.x,
+            y: pipeData.y,
+            width: 40,
+            height: 40,
+            id: 'pipe-' + index
+        })
+    })
 
 
 }
