@@ -39,13 +39,15 @@ body {
     position: absolute;
     width: 20px;
     height: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
     background-image: url('https://i.imgur.com/Wb1qfhK.png');
     z-index: 10;
 }
 
 #mario.big {
-    width: 40px;
-    height: 40px;
+    width: 30px;
+    height: 30px;
     background-image: url('https://i.imgur.com/Wb1qfhK.png');
 }
 
