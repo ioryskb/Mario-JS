@@ -64,7 +64,7 @@ const levels = [
         ],
         surpriseBlocks: [
 
-            { x: 350, y: 220, type: 'mushroom' }
+            { x: 320, y: 180, type: 'mushroom' }
 
         ],
         pipes: [
@@ -467,13 +467,49 @@ function checkCollision(element1, element2) {
         element1.y + element1.height > element2.y
 }
 
+function spawnItemOnBox(block, type) {
+    const gameArea = document.getElementById('game-area')
+
+    const item = document.createElement('div')
+    item.classList.add(type)
+    item.style.left = block.x + 'px'
+    item.style.top = (block.y -20) + 'px'
+    gameArea.appendChild(item)
+
+    const itemObj = {
+        x: block.x,
+        y: block.y - 20,
+        width: 20,
+        height: 20,
+        element: item,
+        velocityY: 0
+    }
+
+    if (type === 'mushroom') {
+        console.log('mushroom')
+    } else if (type === 'coin') {
+        let frames = 0
+
+        const floatInterval = setInterval(() => {
+            itemObj.y -= 1
+            item.style.top = itemObj.y + 'px'
+            frames++
+
+            if (frames >= 180) {
+                clearInterval(floatInterval)
+                item.remove()
+            }
+        }, 60)
+    }
+}
+
 function loseLife() {
     gameState.lives--
     if (gameState.lives <= 0){
         showGameOver(false)
     } else {
         player.x = 50
-        player.y = 300
+        player.y = 340
         player.velocityX = 0
         player.velocityY = 0
         player.big = false
@@ -492,6 +528,26 @@ function nextLevel() {
         loadLevel(gameState.level - 1)
     }
 }
+
+function restartGame() {
+        gameState = {
+        score: 0,
+        level: 1,
+        lives: 3,
+        gameRunning: true,
+        keys: {}
+    }
+        player.big = false
+        player.bigTimer = 0
+        player.element.classList.remove('big')
+        player.width = 20
+        player.height = 20
+
+        document.getElementById('game-over').style.display = 'none'
+        initGame()
+}
+
+document.getElementById('restart-button').addEventListener('click', restartGame)
 
 // Start Game
 initGame()

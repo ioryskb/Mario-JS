@@ -53,29 +53,29 @@ body {
 
 .platform {
     position: absolute;
-    width: 20px;
-    height: 20px;
+    background-size: 20px 20px;
+    background-repeat: repeat;
     background-image: url('https://i.imgur.com/M6rwarW.png');
 }
 
 .platform.ground {
     position: absolute;
-    width: 20px;
-    height: 20px;
+    background-size: 20px 20px;
+    background-repeat: repeat;
     background-image: url('https://i.imgur.com/pogC9x5.png');
 }
 
 .platform.floating {
     position: absolute;
-    width: 20px;
-    height: 20px;
+    background-size: 20px 20px;
+    background-repeat: repeat;
     background-image: url('https://i.imgur.com/pogC9x5.png');
 }
 
 .platform.blue {
     position: absolute;
-    width: 20px;
-    height: 20px;
+    background-size: 20px 20px;
+    background-repeat: repeat;
     background-image: url('https://i.imgur.com/fVscIbn.png');
 }
 
@@ -88,6 +88,8 @@ body {
 
 .enemy.purple {
     position: absolute;
+    background-size: cover;
+    background-repeat: no-repeat;
     width: 20px;
     height: 20px;
     background-image: url('https://i.imgur.com/SvV4ueD.png');
@@ -134,6 +136,8 @@ body {
     position: absolute;
     top: 0;
     left: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
     width: 20px;
     height: 20px;
     background-image: url('https://i.imgur.com/ReTPiWY.png');
@@ -143,6 +147,8 @@ body {
     position: absolute;
     top: 0;
     right: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
     width: 20px;
     height: 20px;
     background-image: url('https://i.imgur.com/hj2GK4n.png');
@@ -152,6 +158,8 @@ body {
     position: absolute;
     bottom: 0;
     left: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
     width: 20px;
     height: 20px;
     background-image: url('https://i.imgur.com/c1cYSbt.png');
@@ -161,6 +169,8 @@ body {
     position: absolute;
     bottom: 0;
     right: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
     width: 20px;
     height: 20px;
     background-image: url('https://i.imgur.com/nqQ79eI.png');
