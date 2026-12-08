@@ -134,7 +134,7 @@ function loadLevel(levelIndex) {
 
 // Clearing existing objects
 
-// clearLevel()
+clearLevel()
 
 const level = levels[levelIndex]
 const gameArea = document.getElementById('game-area')
@@ -194,7 +194,7 @@ level.platforms.forEach((platformData, index) => {
         gameArea.appendChild(coin)
         gameObjects.coins.push({
             element: coin,
-            x: coin,
+            x: coinData.x,
             y: coinData.y,
             width: 20,
             height: 20,
@@ -272,7 +272,7 @@ function showGameOver(won) {
 function clearLevel() {
     // const gameArea = document.getElementById('game-area')
 
-    gameObjects.values(gameObjects).flat().forEach(obj => {
+    Object.values(gameObjects).flat().forEach(obj => {
         if (obj.element && obj.element.parentNode) {
             obj.element.remove()
         }
@@ -398,7 +398,7 @@ function update() {
                     player.element.classList.remove('big')
                     player.width = 20
                     player.height = 20
-                } else {
+                } else if (player.grounded){
                     loseLife()
                 }
             }
@@ -407,7 +407,8 @@ function update() {
 
     // Coin Collection
         for (let coin of gameObjects.coins) {
-            if (!coin.collected && checkCollision(player, coin)){
+            if (!coin.collected && checkCollision(player, coin)) {
+                console.log('collected')
                 coin.collected = true
                 coin.element.remove()
                 gameState.score += 50
@@ -419,6 +420,7 @@ function update() {
             if (!block.hit && checkCollision(player, block) && player.velocityY < 0){
                 block.hit = true
                 block.element.classList.add('hit')
+                spawnItemOnBox(block, block.type)
 
                 if (block.type === 'mushroom') {
                     player.big = true
@@ -482,24 +484,57 @@ function spawnItemOnBox(block, type) {
         width: 20,
         height: 20,
         element: item,
-        velocityY: 0
+        velocityY: 0,
+        frames: 0
     }
 
     if (type === 'mushroom') {
-        console.log('mushroom')
-    } else if (type === 'coin') {
-        let frames = 0
 
-        const floatInterval = setInterval(() => {
+        function fall() {
+             itemObj.velocityY += GRAVITY
+            itemObj.y += itemObj.velocityY
+
+            let onPlatform = false
+            for (let platform of gameObjects.platforms) {
+                if (
+                    itemObj.x < platform.x + platform.width &&
+                    itemObj.x < itemObj.width > platform.x &&
+                    itemObj.y < itemObj.height >= platform.y &&
+                    itemObj.y < itemObj.height <= platform.y + 5
+                ) {
+                    onPlatform = true
+                    itemObj.y = platform.y - itemObj.height
+                    itemObj.velocityY = 0
+                    item.remove()
+                    break
+                }
+            }
+
+            item.style.top = itemObj.y + 'px'
+
+            if (!onPlatform) {
+                requestAnimationFrame(fall)
+            }
+        }
+
+        fall()
+
+
+
+    } else if (type === 'coin') {
+
+        function floatUp() {
             itemObj.y -= 1
             item.style.top = itemObj.y + 'px'
-            frames++
+            itemObj. frames++
 
-            if (frames >= 180) {
-                clearInterval(floatInterval)
+            if (frames < 180) {
+                requestAnimationFrame(floatUp)
+            } else {
                 item.remove()
             }
-        }, 60)
+        }
+        floatUp()
     }
 }
 
@@ -525,6 +560,9 @@ function nextLevel() {
     if (gameState.level > levels.length) {
         showGameOver(true)
     } else {
+        player.element.classList.remove('big')
+        player.width = 20
+        player.height = 20
         loadLevel(gameState.level - 1)
     }
 }
